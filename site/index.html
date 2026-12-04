@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touchque Status</title>
+<meta name="description" content="Current status and 90-day uptime of Touchque services: API, sign-in, dashboard, website and help center.">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Crect x='9' y='9' width='14' height='3.5' rx='1' fill='%23fff'/%3E%3Crect x='14.25' y='9' width='3.5' height='14' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --border: #e5e7eb;
+    --surface: #f9fafb;
+    --shadow: 0 6px 24px rgba(17, 24, 39, .12);
+    --ok: #16a34a;
+    --ok-fg: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-border: #bbf7d0;
+    --warn: #f59e0b;
+    --warn-fg: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --bad: #dc2626;
+    --bad-fg: #b91c1c;
+    --bad-bg: #fef2f2;
+    --bad-border: #fecaca;
+    --none: #e5e7eb;
+    --none-fg: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --fg: #f3f4f6;
+      --muted: #b6bcc6;
+      --subtle: #9ca3af;
+      --border: #262a33;
+      --surface: #161920;
+      --shadow: 0 6px 24px rgba(0, 0, 0, .5);
+      --ok: #22c55e;
+      --ok-fg: #4ade80;
+      --ok-bg: rgba(34, 197, 94, .08);
+      --ok-border: rgba(34, 197, 94, .28);
+      --warn: #f59e0b;
+      --warn-fg: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, .08);
+      --warn-border: rgba(245, 158, 11, .3);
+      --bad: #ef4444;
+      --bad-fg: #f87171;
+      --bad-bg: rgba(239, 68, 68, .08);
+      --bad-border: rgba(239, 68, 68, .3);
+      --none: #2b303a;
+      --none-fg: #9ca3af;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:hover { color: var(--fg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+  .brand svg { width: 26px; height: 26px; flex: none; }
+  .brand .mark-bg { fill: var(--fg); }
+  .brand .mark-fg { fill: var(--bg); }
+  .top nav { display: flex; gap: 20px; font-size: 14px; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+  .banner {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .banner-icon { width: 28px; height: 28px; flex: none; color: var(--none-fg); }
+  .banner-icon svg { display: block; width: 28px; height: 28px; }
+  .banner h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 650; letter-spacing: -.01em; }
+  .banner p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .banner .late { color: var(--warn-fg); }
+  .banner-operational { background: var(--ok-bg); border-color: var(--ok-border); }
+  .banner-operational .banner-icon { color: var(--ok); }
+  .banner-degraded { background: var(--warn-bg); border-color: var(--warn-border); }
+  .banner-degraded .banner-icon { color: var(--warn); }
+  .banner-down { background: var(--bad-bg); border-color: var(--bad-border); }
+  .banner-down .banner-icon { color: var(--bad); }
+
+  section { margin-top: 40px; }
+  .banner-section { margin-top: 0; }
+  h2.section-title { margin: 0 0 14px; font-size: 16px; font-weight: 650; }
+
+  .components { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; }
+  .comp { padding: 18px 20px 16px; }
+  .comp + .comp { border-top: 1px solid var(--border); }
+  .comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .comp-name { font-weight: 600; }
+  .state { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; white-space: nowrap; color: var(--none-fg); }
+  .state .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--none); }
+  .state-operational { color: var(--ok-fg); }
+  .state-operational .dot { background: var(--ok); }
+  .state-degraded { color: var(--warn-fg); }
+  .state-degraded .dot { background: var(--warn); }
+  .state-down { color: var(--bad-fg); }
+  .state-down .dot { background: var(--bad); }
+
+  .bar { display: flex; gap: 2px; height: 32px; margin-top: 12px; border-radius: 3px; cursor: default; touch-action: manipulation; }
+  .day { flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--none); transition: opacity .1s; }
+  .day-ok { background: var(--ok); }
+  .day-warn { background: var(--warn); }
+  .day-bad { background: var(--bad); }
+  .bar:hover .day, .bar:focus-visible .day { opacity: .55; }
+  .bar .day.active { opacity: 1; }
+  .bar:focus-visible { outline-offset: 4px; }
+
+  .legend { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--subtle); }
+  .legend .uptime { color: var(--muted); }
+  .legend .today { text-align: right; }
+  .legend .span-30, .legend .narrow { display: none; }
+
+  @media (max-width: 600px) {
+    .bar .day:nth-child(-n+60) { display: none; }
+    .bar { gap: 3px; }
+    .legend .span-90 { display: none; }
+    .legend .span-30, .legend .narrow { display: inline; }
+    .top { padding: 20px 0 24px; }
+    .top nav { gap: 14px; }
+    .banner { padding: 16px 18px; }
+    .banner h2 { font-size: 18px; }
+    .comp { padding: 16px; }
+  }
+
+  .incident { border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+  .incident + .incident { margin-top: 12px; }
+  .incident-active { border-left: 3px solid var(--warn); }
+  .incident-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .incident h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .pill { flex: none; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-fg); }
+  .pill-resolved { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-fg); }
+  .affects { margin: 4px 0 0; font-size: 13px; color: var(--subtle); }
+  .updates { list-style: none; margin: 12px 0 0; padding: 0; }
+  .updates li { padding: 10px 0 0; border-top: 1px solid var(--border); margin-top: 10px; font-size: 14px; }
+  .updates li:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .u-status { font-weight: 600; margin-right: 6px; }
+  .u-text { white-space: pre-line; }
+  .updates time { display: block; margin-top: 2px; font-size: 12.5px; color: var(--subtle); }
+  .empty { margin: 0; padding: 18px 20px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: 14px; }
+
+  footer { margin: 48px 0 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--subtle); }
+
+  .tooltip {
+    position: fixed; z-index: 10; max-width: 300px; pointer-events: none;
+    padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--fg); box-shadow: var(--shadow);
+    font-size: 13px; line-height: 1.4;
+  }
+  .tooltip strong { display: block; font-weight: 600; }
+  .tooltip span { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .day { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="mark-bg" width="32" height="32" rx="8"/>
+        <rect class="mark-fg" x="9" y="9" width="14" height="3.5" rx="1"/>
+        <rect class="mark-fg" x="14.25" y="9" width="3.5" height="14" rx="1"/>
+      </svg>
+      <span>Touchque</span>
+    </div>
+    <nav aria-label="Touchque links">
+      <a href="https://touchque.com/">touchque.com</a>
+      <a href="https://support.touchque.com/">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sr-only">Touchque service status</h1>
+
+    <section class="banner-section" aria-label="Overall status">
+      <div id="banner" class="banner">
+        <span id="banner-icon" class="banner-icon" aria-hidden="true"></span>
+        <div>
+          <h2 id="banner-title">Loading status…</h2>
+          <p id="checked"></p>
+          <p id="late" class="late" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="active-section" aria-labelledby="active-title" hidden>
+      <h2 id="active-title" class="section-title">Active incidents</h2>
+      <div id="active-list"></div>
+    </section>
+
+    <section aria-labelledby="components-title">
+      <h2 id="components-title" class="sr-only">Components</h2>
+      <ul id="components" class="components"></ul>
+    </section>
+
+    <section aria-labelledby="past-title">
+      <h2 id="past-title" class="section-title">Past incidents</h2>
+      <div id="past-list"></div>
+    </section>
+  </main>
+
+  <footer>Status checks run every 5 minutes from GitHub Actions, independent of Touchque's servers.</footer>
+</div>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const DAYS = 90;
+  const DAY_MS = 86400000;
+  const LATE_MS = 30 * 60 * 1000;
+  const REFRESH_MS = 60 * 1000;
+
+  const STATE_LABEL = { operational: 'Operational', degraded: 'Degraded performance', down: 'Outage' };
+  const OVERALL_LABEL = {
+    operational: 'All systems operational',
+    degraded: 'Some systems are degraded',
+    down: 'Major outage',
+  };
+  const INCIDENT_LABEL = {
+    investigating: 'Investigating',
+    identified: 'Identified',
+    monitoring: 'Monitoring',
+    resolved: 'Resolved',
+  };
+  const ICONS = {
+    operational: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff"/></svg>',
+    degraded: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2"/></svg>',
+    unknown: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>',
+  };
+
+  const fmtWhen = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+  });
+  const fmtDay = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+
+  const $ = (id) => document.getElementById(id);
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function setText(node, text) {
+    if (node.textContent !== text) node.textContent = text;
+  }
+
+  function ago(ms) {
+    const minutes = Math.round(ms / 60000);
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 48) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+    return `${Math.round(hours / 24)} days ago`;
+  }
+
+  function percent(up, total) {
+    if (!total) return null;
+    const value = Math.floor((up / total) * 10000) / 100;
+    return value >= 100 ? '100%' : `${value.toFixed(2)}%`;
+  }
+
+  function dayKeys() {
+    const now = new Date();
+    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const keys = [];
+    for (let i = DAYS - 1; i >= 0; i -= 1) keys.push(new Date(today - i * DAY_MS).toISOString().slice(0, 10));
+    return keys;
+  }
+
+  function dayKind(day) {
+    if (!day || !day.total) return 'none';
+    const ratio = day.up / day.total;
+    if (ratio >= 1) return 'ok';
+    return ratio >= 0.95 ? 'warn' : 'bad';
+  }
+
+  function dayText(key, day) {
+    const date = fmtDay.format(new Date(`${key}T00:00:00Z`));
+    if (!day || !day.total) return [date, 'No data'];
+    const down = day.total - day.up;
+    const uptime = `${percent(day.up, day.total)} uptime`;
+    if (down === 0) return [date, uptime];
+    return [date, `${uptime} · down in ${down} of ${day.total} checks`];
+  }
+
+  // Tooltip for the day blocks: mouse hover, touch tap and arrow keys.
+  const tooltip = $('tooltip');
+  const live = $('live');
+  let tooltipBar = null;
+
+  function showDay(bar, dayEl, announce) {
+    const [date, line] = dayText(dayEl.dataset.day, bar.uptimeDays[dayEl.dataset.day]);
+    tooltip.replaceChildren(el('strong', null, date), el('span', null, line));
+    tooltip.hidden = false;
+    const rect = dayEl.getBoundingClientRect();
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+    const left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8));
+    let top = rect.top - height - 8;
+    if (top < 8) top = rect.bottom + 8;
+    tooltip.style.left = `${Math.round(left)}px`;
+    tooltip.style.top = `${Math.round(top)}px`;
+    if (tooltipBar && tooltipBar !== bar) clearActive(tooltipBar);
+    clearActive(bar);
+    dayEl.classList.add('active');
+    tooltipBar = bar;
+    if (announce) setText(live, `${date}: ${line}`);
+  }
+
+  function clearActive(bar) {
+    bar.querySelectorAll('.day.active').forEach((node) => node.classList.remove('active'));
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+    if (tooltipBar) clearActive(tooltipBar);
+    tooltipBar = null;
+  }
+
+  function visibleDays(bar) {
+    return Array.from(bar.children).filter((node) => node.offsetParent !== null);
+  }
+
+  function bindBar(bar) {
+    bar.addEventListener('pointerover', (event) => {
+      const dayEl = event.target.closest('.day');
+      if (dayEl) showDay(bar, dayEl, false);
+    });
+    bar.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && document.activeElement !== bar) hideTooltip();
+    });
+    bar.addEventListener('focus', () => {
+      const days = visibleDays(bar);
+      bar.dayIndex = days.length - 1;
+      if (days.length) showDay(bar, days[bar.dayIndex], true);
+    });
+    bar.addEventListener('blur', hideTooltip);
+    bar.addEventListener('keydown', (event) => {
+      const days = visibleDays(bar);
+      if (!days.length) return;
+      let index = bar.dayIndex ?? days.length - 1;
+      if (event.key === 'ArrowLeft') index -= 1;
+      else if (event.key === 'ArrowRight') index += 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = days.length - 1;
+      else if (event.key === 'Escape') { hideTooltip(); return; }
+      else return;
+      event.preventDefault();
+      bar.dayIndex = Math.max(0, Math.min(index, days.length - 1));
+      showDay(bar, days[bar.dayIndex], true);
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.bar')) hideTooltip();
+  });
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+  window.addEventListener('resize', hideTooltip);
+
+  function renderBanner(status) {
+    const banner = $('banner');
+    const kind = status && OVERALL_LABEL[status.overall] ? status.overall : 'unknown';
+    banner.className = `banner banner-${kind}`;
+    if ($('banner-icon').dataset.kind !== kind) {
+      $('banner-icon').innerHTML = ICONS[kind];
+      $('banner-icon').dataset.kind = kind;
+    }
+    const checked = $('checked');
+    const late = $('late');
+    if (!status) {
+      setText($('banner-title'), 'Status is unavailable right now');
+      setText(checked, 'The status data could not be loaded. Please try again in a few minutes.');
+      late.hidden = true;
+      return;
+    }
+    setText($('banner-title'), OVERALL_LABEL[kind] || 'Status unknown');
+    const at = new Date(status.checkedAt);
+    if (Number.isNaN(at.getTime())) {
+      setText(checked, '');
+      late.hidden = true;
+      return;
+    }
+    const age = Date.now() - at.getTime();
+    checked.replaceChildren(
+      document.createTextNode('Last checked '),
+      Object.assign(el('time', null, fmtWhen.format(at)), { dateTime: at.toISOString() }),
+      document.createTextNode(` (${ago(age)})`),
+    );
+    late.hidden = age <= LATE_MS;
+    setText(late, 'Checks are running late. This is the most recent result.');
+  }
+
+  function renderComponents(status, history) {
+    const list = $('components');
+    const focusedId = document.activeElement && document.activeElement.closest
+      ? (document.activeElement.closest('.comp') || {}).dataset?.id
+      : undefined;
+    hideTooltip();
+    list.replaceChildren();
+    if (!status || !Array.isArray(status.components)) {
+      list.hidden = true;
+      return;
+    }
+    list.hidden = false;
+    const keys = dayKeys();
+    const byComponent = (history && history.components) || {};
+
+    for (const component of status.components) {
+      const days = byComponent[component.id] || {};
+      let up = 0;
+      let total = 0;
+      let daysWithDowntime = 0;
+      for (const key of keys) {
+        const day = days[key];
+        if (day && day.total) {
+          up += day.up;
+          total += day.total;
+          if (day.up < day.total) daysWithDowntime += 1;
+        }
+      }
+
+      const item = el('li', 'comp');
+      item.dataset.id = component.id;
+
+      const head = el('div', 'comp-head');
+      const state = STATE_LABEL[component.status] ? component.status : 'unknown';
+      const badge = el('span', `state state-${state}`);
+      badge.append(el('span', 'dot'), document.createTextNode(STATE_LABEL[state] || 'Unknown'));
+      head.append(el('span', 'comp-name', component.name), badge);
+
+      const uptime = percent(up, total);
+      const bar = el('div', 'bar');
+      bar.tabIndex = 0;
+      bar.setAttribute('role', 'img');
+      const summary = uptime ? `${uptime} uptime over the last 90 days` : 'No uptime data yet';
+      const downtime = daysWithDowntime
+        ? `, downtime on ${daysWithDowntime} ${daysWithDowntime === 1 ? 'day' : 'days'}`
+        : '';
+      bar.setAttribute('aria-label', `${component.name}: ${summary}${downtime}. Use the arrow keys to read each day.`);
+      bar.uptimeDays = days;
+      for (const key of keys) {
+        const block = el('span', `day day-${dayKind(days[key])}`);
+        block.dataset.day = key;
+        bar.append(block);
+      }
+      bindBar(bar);
+
+      const legend = el('div', 'legend');
+      legend.setAttribute('aria-hidden', 'true');
+      const from = el('span');
+      from.append(el('span', 'span-90', '90 days ago'), el('span', 'span-30', '30 days ago'));
+      const middle = el('span', 'uptime', uptime ? `${uptime} uptime` : 'No data yet');
+      if (uptime) middle.append(el('span', 'narrow', ' (90 days)'));
+      legend.append(from, middle, el('span', 'today', 'Today'));
+
+      item.append(head, bar, legend);
+      list.append(item);
+    }
+
+    if (focusedId) {
+      const again = list.querySelector(`.comp[data-id="${CSS.escape(focusedId)}"] .bar`);
+      if (again) again.focus();
+    }
+  }
+
+  function normalizeIncidents(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((incident) => incident && typeof incident === 'object')
+      .map((incident) => {
+        const updates = (Array.isArray(incident.updates) ? incident.updates : [])
+          .filter((update) => update && !Number.isNaN(Date.parse(update.time)))
+          .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+        return {
+          title: String(incident.title || 'Untitled incident'),
+          status: INCIDENT_LABEL[incident.status] ? incident.status : 'investigating',
+          components: Array.isArray(incident.components) ? incident.components.map(String) : [],
+          updates,
+          latest: updates.length ? Date.parse(updates[0].time) : 0,
+        };
+      });
+  }
+
+  function incidentCard(incident, names, active) {
+    const card = el('article', active ? 'incident incident-active' : 'incident');
+    const head = el('div', 'incident-head');
+    head.append(
+      el('h3', null, incident.title),
+      el('span', incident.status === 'resolved' ? 'pill pill-resolved' : 'pill', INCIDENT_LABEL[incident.status]),
+    );
+    card.append(head);
+    if (incident.components.length) {
+      const affected = incident.components.map((id) => names[id] || id).join(', ');
+      card.append(el('p', 'affects', `Affected: ${affected}`));
+    }
+    if (incident.updates.length) {
+      const updates = el('ol', 'updates');
+      for (const update of incident.updates) {
+        const item = el('li');
+        if (INCIDENT_LABEL[update.status]) item.append(el('span', 'u-status', INCIDENT_LABEL[update.status]));
+        item.append(el('span', 'u-text', String(update.text || '')));
+        const when = new Date(update.time);
+        const time = el('time', null, fmtWhen.format(when));
+        time.dateTime = when.toISOString();
+        item.append(time);
+        updates.append(item);
+      }
+      card.append(updates);
+    }
+    return card;
+  }
+
+  function renderIncidents(raw, status, failed) {
+    const names = {};
+    for (const component of (status && status.components) || []) names[component.id] = component.name;
+    const incidents = normalizeIncidents(raw);
+    const cutoff = Date.now() - DAYS * DAY_MS;
+    const byLatest = (a, b) => b.latest - a.latest;
+    const active = incidents.filter((incident) => incident.status !== 'resolved').sort(byLatest);
+    const past = incidents.filter((incident) => incident.status === 'resolved' && incident.latest >= cutoff).sort(byLatest);
+
+    const activeSection = $('active-section');
+    $('active-list').replaceChildren(...active.map((incident) => incidentCard(incident, names, true)));
+    activeSection.hidden = active.length === 0;
+
+    const pastList = $('past-list');
+    if (failed) {
+      pastList.replaceChildren(el('p', 'empty', 'The incident list could not be loaded. Please try again in a few minutes.'));
+    } else if (past.length) {
+      pastList.replaceChildren(...past.map((incident) => incidentCard(incident, names, false)));
+    } else {
+      const text = active.length
+        ? 'No other incidents reported in the last 90 days'
+        : 'No incidents reported in the last 90 days';
+      pastList.replaceChildren(el('p', 'empty', text));
+    }
+  }
+
+  async function getJson(name) {
+    const response = await fetch(`data/${name}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+    return response.json();
+  }
+
+  let lastData = '';
+  let lastStatus = null;
+
+  async function refresh() {
+    const [status, history, incidents] = await Promise.allSettled([
+      getJson('status.json'),
+      getJson('history.json'),
+      getJson('incidents.json'),
+    ]);
+    const statusValue = status.status === 'fulfilled' ? status.value : lastStatus;
+    lastStatus = statusValue;
+    renderBanner(statusValue);
+    const snapshot = JSON.stringify([
+      statusValue,
+      history.status === 'fulfilled' ? history.value : null,
+      incidents.status === 'fulfilled' ? incidents.value : null,
+      dayKeys()[DAYS - 1],
+    ]);
+    if (snapshot === lastData) return;
+    lastData = snapshot;
+    renderComponents(statusValue, history.status === 'fulfilled' ? history.value : null);
+    renderIncidents(
+      incidents.status === 'fulfilled' ? incidents.value : [],
+      statusValue,
+      incidents.status !== 'fulfilled',
+    );
+  }
+
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+})();
+</script>
+</body>
+</html>
