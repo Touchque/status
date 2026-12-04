@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
     steps:
       - name: Note the start time
         run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
@@ -75,6 +75,16 @@ jobs:
 
       - id: deploy
         if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # GitHub sometimes does not list a just-uploaded Pages artifact yet; one more try later.
+      - name: Wait before retrying the deploy
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
+        run: sleep 20
+
+      - id: deploy-retry
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
         uses: actions/deploy-pages@v5
 
       - name: Check incidents.json
