@@ -11,6 +11,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: status
@@ -24,6 +25,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - name: Note the start time
+        run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -76,3 +80,23 @@ jobs:
       - name: Check incidents.json
         if: ${{ !cancelled() }}
         run: node scripts/check.mjs --validate-incidents
+
+      # GitHub runs */5 schedules late or not at all, so the checks also keep themselves going:
+      # a dispatched run queues the next one five minutes after it started, and any other run
+      # starts that chain again when no dispatched run is waiting or running.
+      - name: Queue the next check
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            wait=$(( 300 - ($(date +%s) - RUN_STARTED) ))
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          fi
+          # One chain only: skip when another dispatched check is already waiting or running.
+          others=$(gh run list --workflow status.yml --event workflow_dispatch --limit 10 \
+            --json databaseId,status --jq "[.[] | select(.status != \"completed\" and .databaseId != $RUN_ID)] | length")
+          if [ "$others" != 0 ]; then echo "A dispatched check is already queued"; exit 0; fi
+          gh workflow run status.yml --ref main
