@@ -42,7 +42,7 @@
     --bad-fg: #b91c1c;
     --legend: #6b7280;
     --legend-strong: #4b5563;
-    --banner-ok: #15803d;
+    --banner-ok: linear-gradient(100deg, #13294b 0%, #1d3a6b 55%, #3567b5 100%);
     --banner-warn: #b45309;
     --banner-bad: #b91c1c;
     --banner-unknown: #4b5059;
@@ -69,7 +69,7 @@
     --bad-fg: #f87171;
     --legend: #9ca3af;
     --legend-strong: #b6bcc6;
-    --banner-ok: #15803d;
+    --banner-ok: linear-gradient(100deg, #13294b 0%, #1d3a6b 55%, #3567b5 100%);
     --banner-warn: #b45309;
     --banner-bad: #b91c1c;
     --banner-unknown: #3a3f48;
@@ -94,7 +94,7 @@
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  .container { max-width: 728px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
 
   /* Header */
   .nav {
@@ -133,17 +133,18 @@
 
   /* Overall status: one flat, solid bar */
   .banner {
-    margin-top: 24px; padding: 16px 20px;
+    margin-top: 20px; padding: 10px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
     background: var(--banner-unknown); color: #fff;
   }
   .banner-ok { background: var(--banner-ok); }
   .banner-warn { background: var(--banner-warn); }
   .banner-bad { background: var(--banner-bad); }
-  .banner-main { display: flex; align-items: center; gap: 10px; }
-  .banner-main svg { width: 20px; height: 20px; flex: none; }
-  .banner h2 { font-size: 17px; line-height: 1.35; font-weight: 600; }
-  .banner p { font-size: 13.5px; color: rgba(255, 255, 255, .85); }
+  .banner-main { display: flex; align-items: center; gap: 8px; }
+  .banner-main svg { width: 16px; height: 16px; flex: none; }
+  .banner-ok .banner-main svg { color: #4ade80; }
+  .banner h2 { font-size: 14.5px; line-height: 1.4; font-weight: 600; }
+  .banner p { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
   .late { margin-top: 8px; font-size: 13.5px; color: var(--warn); }
 
   /* Sections */
@@ -158,6 +159,7 @@
   .svc + .svc { border-top: 1px solid var(--line); }
   .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .svc-name { font-size: 15px; font-weight: 600; }
+  .svc-host { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
   .state { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--legend); white-space: nowrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--none); flex: none; }
   .state-operational { color: var(--ok-fg); }
@@ -220,8 +222,9 @@
     .nav-link { padding: 8px 6px; font-size: 14px; }
     main.container { padding-top: 28px; }
     h1 { font-size: 24px; }
-    .banner { padding: 14px 16px; }
+    .banner { padding: 10px 14px; }
     .svc { padding: 16px; }
+    .svc-host { display: none; }
     .bar .day:nth-child(-n+60) { display: none; }
     .bar { gap: 3px; }
     .legend .span-90 { display: none; }
@@ -302,6 +305,13 @@
   const LATE_MS = 30 * 60 * 1000;
   const REFRESH_MS = 60 * 1000;
 
+  const HOSTS = {
+    api: 'api.touchque.com',
+    'sign-in': 'sso.touchque.com',
+    dashboard: 'dashboard.touchque.com',
+    website: 'touchque.com',
+    support: 'support.touchque.com',
+  };
   const STATE_LABEL = { operational: 'Operational', degraded: 'Degraded performance', down: 'Outage' };
   const OVERALL = {
     operational: { title: 'All systems operational', tone: 'ok' },
@@ -541,6 +551,7 @@
 
       const head = el('div', 'svc-head');
       const name = el('span', 'svc-name', component.name);
+      if (HOSTS[component.id]) name.append(el('span', 'svc-host', HOSTS[component.id]));
       const stateKey = STATE_LABEL[component.status] ? component.status : 'unknown';
       const state = el('span', `state state-${stateKey}`);
       state.append(el('span', 'dot'), document.createTextNode(STATE_LABEL[stateKey] || 'Unknown'));
