@@ -36,7 +36,7 @@
     --ok: #16a34a;
     --warn: #d97706;
     --bad: #dc2626;
-    --none: #e4e6ea;
+    --none: #e5e7eb;
     --banner-ok: #15803d;
     --banner-warn: #b45309;
     --banner-bad: #b91c1c;
@@ -58,7 +58,7 @@
     --ok: #22c55e;
     --warn: #f59e0b;
     --bad: #ef4444;
-    --none: #262a33;
+    --none: #2b303a;
     --banner-ok: #15803d;
     --banner-warn: #b45309;
     --banner-bad: #b91c1c;
@@ -158,12 +158,12 @@
   .state-down { color: var(--bad); }
   .state-down .dot { background: var(--bad); }
 
-  .bar { display: flex; gap: 2px; height: 32px; margin-top: 12px; cursor: default; touch-action: manipulation; }
-  .day { flex: 1 1 0; min-width: 0; background: var(--none); transition: opacity .1s; }
+  .bar { display: flex; gap: 2px; height: 32px; margin-top: 12px; border-radius: 3px; cursor: default; touch-action: manipulation; }
+  .day { flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--none); transition: opacity .1s; }
   .day-ok { background: var(--ok); }
   .day-warn { background: var(--warn); }
   .day-bad { background: var(--bad); }
-  .bar:hover .day, .bar:focus-visible .day { opacity: .5; }
+  .bar:hover .day, .bar:focus-visible .day { opacity: .55; }
   .bar .day.active { opacity: 1; }
   .bar:focus-visible { outline-offset: 4px; }
 
