@@ -28,19 +28,19 @@
     --text: #3b4049;
     --muted: #6b7079;
     --faint: #9a9fa8;
-    --line: #e7e8ec;
+    --line: #e4e6ea;
     --soft: #f6f7f9;
     --card: #ffffff;
-    --nav: rgba(255, 255, 255, .86);
-    --hero: linear-gradient(180deg, #d7e3f5 0%, #e9eff9 55%, #f1f5fb 100%);
-    --hero-line: #d9e3f3;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -12px rgba(16, 24, 40, .16);
+    --nav: rgba(255, 255, 255, .9);
+    --shadow: 0 8px 24px rgba(16, 24, 40, .14);
     --ok: #16a34a;
     --warn: #d97706;
     --bad: #dc2626;
-    --none: #9a9fa8;
-    --warn-soft: #fff7ed;
-    --bad-soft: #fef2f2;
+    --none: #e4e6ea;
+    --banner-ok: #15803d;
+    --banner-warn: #b45309;
+    --banner-bad: #b91c1c;
+    --banner-unknown: #4b5059;
     --logo-filter: none;
   }
   [data-theme="dark"] {
@@ -50,19 +50,19 @@
     --text: #c7cbd3;
     --muted: #9097a1;
     --faint: #6b717b;
-    --line: #22262e;
-    --soft: #13161b;
-    --card: #101318;
-    --nav: rgba(11, 13, 17, .82);
-    --hero: linear-gradient(180deg, #17233a 0%, #131b2b 55%, #10151e 100%);
-    --hero-line: #1f2a3d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .6);
+    --line: #23272f;
+    --soft: #14171c;
+    --card: #0f1216;
+    --nav: rgba(11, 13, 17, .9);
+    --shadow: 0 8px 24px rgba(0, 0, 0, .6);
     --ok: #22c55e;
     --warn: #f59e0b;
     --bad: #ef4444;
-    --none: #6b717b;
-    --warn-soft: rgba(245, 158, 11, .08);
-    --bad-soft: rgba(239, 68, 68, .08);
+    --none: #262a33;
+    --banner-ok: #15803d;
+    --banner-warn: #b45309;
+    --banner-bad: #b91c1c;
+    --banner-unknown: #3a3f48;
     --logo-filter: invert(1);
   }
 
@@ -79,12 +79,12 @@
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   img, svg { display: block; }
   ul, ol { list-style: none; }
-  :focus-visible { outline: 2px solid #5b9df0; outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid #5b9df0; outline-offset: 2px; }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 840px; margin: 0 auto; padding: 0 24px; }
 
   /* Header */
   .nav {
@@ -94,121 +94,130 @@
     backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--line);
   }
-  .nav-in { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo { height: 24px; width: auto; filter: var(--logo-filter); }
   .brand-tag {
     padding-left: 12px; border-left: 1px solid var(--line);
     font-size: 15px; font-weight: 500; color: var(--muted);
   }
-  .nav-right { display: flex; align-items: center; gap: 6px; }
+  .nav-right { display: flex; align-items: center; gap: 4px; }
   .nav-link {
-    padding: 8px 10px; border-radius: 8px;
+    padding: 8px 10px;
     font-size: 14.5px; color: var(--text); white-space: nowrap;
-    transition: color .15s, background .15s;
+    transition: color .15s;
   }
-  .nav-link:hover { color: var(--ink); background: var(--soft); }
+  .nav-link:hover { color: var(--ink); }
   .theme-btn {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 38px; height: 38px; margin-left: 4px;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
-    color: var(--text); transition: color .15s, border-color .15s, background .15s;
+    width: 36px; height: 36px; margin-left: 6px;
+    border: 1px solid var(--line); border-radius: 2px; background: var(--card);
+    color: var(--text); transition: color .15s, background .15s;
   }
   .theme-btn:hover { color: var(--ink); background: var(--soft); }
-  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn svg { width: 17px; height: 17px; }
   [data-theme="light"] .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 
-  /* Overall status */
-  main.container { padding-top: 48px; padding-bottom: 8px; }
-  .eyebrow { font-size: 14px; font-weight: 500; color: var(--muted); }
-  h1 { margin-top: 6px; font-size: 34px; line-height: 1.15; font-weight: 650; letter-spacing: -.025em; }
-  .hero {
-    margin-top: 28px; padding: 28px 28px 26px;
-    border-radius: 20px; border: 1px solid var(--hero-line); background: var(--hero);
-    display: flex; align-items: center; gap: 18px;
+  main.container { padding-top: 44px; padding-bottom: 8px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
+
+  /* Overall status: one flat, solid bar */
+  .banner {
+    margin-top: 24px; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
+    background: var(--banner-unknown); color: #fff;
   }
-  .hero-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
-  .hero-bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 30%, transparent); }
-  .hero-icon {
-    flex: none; width: 48px; height: 48px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--card); box-shadow: var(--shadow); color: var(--none);
-  }
-  .hero-icon svg { width: 24px; height: 24px; }
-  .hero-ok .hero-icon { color: var(--ok); }
-  .hero-warn .hero-icon { color: var(--warn); }
-  .hero-bad .hero-icon { color: var(--bad); }
-  .hero h2 { font-size: 22px; line-height: 1.3; font-weight: 650; letter-spacing: -.015em; }
-  .hero p { margin-top: 3px; font-size: 14.5px; color: var(--text); }
-  .hero .late { color: var(--warn); }
+  .banner-ok { background: var(--banner-ok); }
+  .banner-warn { background: var(--banner-warn); }
+  .banner-bad { background: var(--banner-bad); }
+  .banner-main { display: flex; align-items: center; gap: 10px; }
+  .banner-main svg { width: 20px; height: 20px; flex: none; }
+  .banner h2 { font-size: 17px; line-height: 1.35; font-weight: 600; }
+  .banner p { font-size: 13.5px; color: rgba(255, 255, 255, .85); }
+  .late { margin-top: 8px; font-size: 13.5px; color: var(--warn); }
 
   /* Sections */
   section { margin-top: 40px; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .section-head h2 { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
-  .section-head span { font-size: 13.5px; color: var(--muted); }
-
-  .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .section-head h2 { font-size: 16px; font-weight: 650; }
+  .section-head span { font-size: 13px; color: var(--muted); }
+  .panel { border: 1px solid var(--line); background: var(--card); }
 
   /* Services */
-  .svc { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 24px; padding: 18px 22px; }
+  .svc { padding: 18px 20px 14px; }
   .svc + .svc { border-top: 1px solid var(--line); }
-  .svc-name { font-size: 15.5px; font-weight: 600; }
-  .svc-host { margin-top: 1px; font-size: 13.5px; color: var(--muted); }
-  .svc-uptime { text-align: right; font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
-  .svc-uptime small { display: block; font-size: 12px; color: var(--faint); }
-  .state {
-    min-width: 148px; justify-content: flex-end;
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap;
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--none); flex: none; }
+  .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .svc-name { font-size: 15px; font-weight: 600; }
+  .svc-host { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .state { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
   .state-operational { color: var(--ok); }
-  .state-operational .dot { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 16%, transparent); }
+  .state-operational .dot { background: var(--ok); }
   .state-degraded { color: var(--warn); }
-  .state-degraded .dot { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 16%, transparent); }
+  .state-degraded .dot { background: var(--warn); }
   .state-down { color: var(--bad); }
-  .state-down .dot { background: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 16%, transparent); }
+  .state-down .dot { background: var(--bad); }
+
+  .bar { display: flex; gap: 2px; height: 32px; margin-top: 12px; cursor: default; touch-action: manipulation; }
+  .day { flex: 1 1 0; min-width: 0; background: var(--none); transition: opacity .1s; }
+  .day-ok { background: var(--ok); }
+  .day-warn { background: var(--warn); }
+  .day-bad { background: var(--bad); }
+  .bar:hover .day, .bar:focus-visible .day { opacity: .5; }
+  .bar .day.active { opacity: 1; }
+  .bar:focus-visible { outline-offset: 4px; }
+
+  .legend { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-top: 7px; font-size: 12.5px; color: var(--faint); }
+  .legend .uptime { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .legend .today { text-align: right; }
+  .legend .span-30, .legend .narrow { display: none; }
+
+  .tooltip {
+    position: fixed; z-index: 30; max-width: 280px; pointer-events: none;
+    padding: 8px 11px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); box-shadow: var(--shadow);
+    font-size: 13px; line-height: 1.4;
+  }
+  .tooltip strong { display: block; font-weight: 600; }
+  .tooltip span { color: var(--muted); }
 
   /* Incidents */
-  .incident { padding: 20px 22px; }
+  .incident { padding: 18px 20px; }
   .incident + .incident { border-top: 1px solid var(--line); }
   .incident-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-  .incident h3 { font-size: 15.5px; font-weight: 600; }
-  .affects { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
-  .pill {
-    flex: none; padding: 3px 10px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 600; white-space: nowrap;
-    background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn);
+  .incident h3 { font-size: 15px; font-weight: 600; }
+  .affects { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .tag {
+    flex: none; padding: 2px 8px; border: 1px solid currentColor;
+    font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--warn);
   }
-  .pill-resolved { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+  .tag-resolved { color: var(--muted); }
   .updates { margin-top: 14px; display: grid; gap: 12px; }
-  .updates li { display: grid; grid-template-columns: 190px 1fr; gap: 16px; font-size: 14.5px; color: var(--text); }
+  .updates li { display: grid; grid-template-columns: 190px 1fr; gap: 16px; font-size: 14px; color: var(--text); }
   .updates time { font-size: 13px; color: var(--muted); padding-top: 1px; }
   .u-status { font-weight: 600; color: var(--ink); margin-right: 6px; }
   .u-text { white-space: pre-line; }
-  .empty { padding: 22px; font-size: 14.5px; color: var(--muted); }
+  .empty { padding: 20px; font-size: 14px; color: var(--muted); }
 
   /* Footer */
   footer { margin-top: 56px; border-top: 1px solid var(--line); }
-  .foot { padding-top: 24px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; font-size: 13.5px; color: var(--muted); }
+  .foot { padding-top: 22px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; font-size: 13px; color: var(--muted); }
   .foot nav { display: flex; gap: 18px; }
   .foot a:hover { color: var(--ink); }
 
   @media (max-width: 640px) {
-    .container { padding: 0 18px; }
-    .brand-tag { display: none; }
+    .container { padding: 0 16px; }
+    .brand-tag, .nav-link-site { display: none; }
     .nav-link { padding: 8px 6px; font-size: 14px; }
-    .nav-link-site { display: none; }
-    main.container { padding-top: 32px; }
-    h1 { font-size: 28px; }
-    .hero { padding: 20px; gap: 14px; border-radius: 16px; }
-    .hero-icon { width: 42px; height: 42px; border-radius: 12px; }
-    .hero h2 { font-size: 19px; }
-    .svc { grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 18px; }
-    .svc-uptime { grid-column: 1; grid-row: 2; text-align: left; font-size: 13px; color: var(--muted); }
-    .svc-uptime small { display: inline; font-size: 13px; color: var(--muted); }
-    .state { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+    main.container { padding-top: 28px; }
+    h1 { font-size: 24px; }
+    .banner { padding: 14px 16px; }
+    .svc { padding: 16px 16px 12px; }
+    .svc-host { display: none; }
+    .bar .day:nth-child(-n+60) { display: none; }
+    .bar { gap: 3px; }
+    .legend .span-90 { display: none; }
+    .legend .span-30, .legend .narrow { display: inline; }
     .updates li { grid-template-columns: 1fr; gap: 2px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -233,17 +242,16 @@
 </header>
 
 <main class="container">
-  <p class="eyebrow">System status</p>
   <h1>Touchque status</h1>
 
-  <div id="hero" class="hero" role="status">
-    <span id="hero-icon" class="hero-icon" aria-hidden="true"></span>
-    <div>
-      <h2 id="hero-title">Loading status…</h2>
-      <p id="checked"></p>
-      <p id="late" class="late" hidden></p>
+  <div id="banner" class="banner" role="status">
+    <div class="banner-main">
+      <span id="banner-icon" aria-hidden="true"></span>
+      <h2 id="banner-title">Loading status…</h2>
     </div>
+    <p id="checked"></p>
   </div>
+  <p id="late" class="late" hidden></p>
 
   <section id="active-section" aria-labelledby="active-title" hidden>
     <div class="section-head"><h2 id="active-title">Ongoing incidents</h2></div>
@@ -274,6 +282,9 @@
   </div>
 </footer>
 
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
 <script>
 (() => {
   'use strict';
@@ -303,15 +314,18 @@
     resolved: 'Resolved',
   };
   const ICONS = {
-    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v8"/><circle cx="12" cy="18.5" r=".6" fill="currentColor"/></svg>',
-    bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>',
-    unknown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg>',
+    ok: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="m6.5 10.2 2.3 2.3 4.7-4.9"/></svg>',
+    warn: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M10 5.8v5"/><circle cx="10" cy="14" r=".4" fill="currentColor"/></svg>',
+    bad: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="m7.2 7.2 5.6 5.6m0-5.6-5.6 5.6"/></svg>',
+    unknown: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/></svg>',
   };
 
   const fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
   const fmtWhen = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
+  });
+  const fmtDay = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   });
 
   const $ = (id) => document.getElementById(id);
@@ -370,23 +384,113 @@
     return keys;
   }
 
-  function renderHero(status) {
+  function dayKind(day) {
+    if (!day || !day.total) return 'none';
+    const ratio = day.up / day.total;
+    if (ratio >= 1) return 'ok';
+    return ratio >= 0.95 ? 'warn' : 'bad';
+  }
+
+  function dayText(key, day) {
+    const date = fmtDay.format(new Date(`${key}T00:00:00Z`));
+    if (!day || !day.total) return [date, 'No data'];
+    const down = day.total - day.up;
+    const uptime = `${percent(day.up, day.total)} uptime`;
+    if (down === 0) return [date, uptime];
+    return [date, `${uptime} · down in ${down} of ${day.total} checks`];
+  }
+
+  // Day tooltip: mouse hover, touch tap and arrow keys.
+  const tooltip = $('tooltip');
+  const live = $('live');
+  let tooltipBar = null;
+
+  function clearActive(bar) {
+    bar.querySelectorAll('.day.active').forEach((node) => node.classList.remove('active'));
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+    if (tooltipBar) clearActive(tooltipBar);
+    tooltipBar = null;
+  }
+
+  function showDay(bar, dayEl, announce) {
+    const [date, line] = dayText(dayEl.dataset.day, bar.uptimeDays[dayEl.dataset.day]);
+    tooltip.replaceChildren(el('strong', null, date), el('span', null, line));
+    tooltip.hidden = false;
+    const rect = dayEl.getBoundingClientRect();
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+    const left = Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8));
+    let top = rect.top - height - 8;
+    if (top < 72) top = rect.bottom + 8;
+    tooltip.style.left = `${Math.round(left)}px`;
+    tooltip.style.top = `${Math.round(top)}px`;
+    if (tooltipBar && tooltipBar !== bar) clearActive(tooltipBar);
+    clearActive(bar);
+    dayEl.classList.add('active');
+    tooltipBar = bar;
+    if (announce) setText(live, `${date}: ${line}`);
+  }
+
+  function visibleDays(bar) {
+    return Array.from(bar.children).filter((node) => node.offsetParent !== null);
+  }
+
+  function bindBar(bar) {
+    bar.addEventListener('pointerover', (event) => {
+      const dayEl = event.target.closest('.day');
+      if (dayEl) showDay(bar, dayEl, false);
+    });
+    bar.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && document.activeElement !== bar) hideTooltip();
+    });
+    bar.addEventListener('focus', () => {
+      const days = visibleDays(bar);
+      bar.dayIndex = days.length - 1;
+      if (days.length) showDay(bar, days[bar.dayIndex], true);
+    });
+    bar.addEventListener('blur', hideTooltip);
+    bar.addEventListener('keydown', (event) => {
+      const days = visibleDays(bar);
+      if (!days.length) return;
+      let index = bar.dayIndex ?? days.length - 1;
+      if (event.key === 'ArrowLeft') index -= 1;
+      else if (event.key === 'ArrowRight') index += 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = days.length - 1;
+      else if (event.key === 'Escape') { hideTooltip(); return; }
+      else return;
+      event.preventDefault();
+      bar.dayIndex = Math.max(0, Math.min(index, days.length - 1));
+      showDay(bar, days[bar.dayIndex], true);
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.bar')) hideTooltip();
+  });
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+  window.addEventListener('resize', hideTooltip);
+
+  function renderBanner(status) {
     const kind = status && OVERALL[status.overall] ? status.overall : null;
     const tone = kind ? OVERALL[kind].tone : 'unknown';
-    $('hero').className = `hero hero-${tone}`;
-    if ($('hero-icon').dataset.tone !== tone) {
-      $('hero-icon').innerHTML = ICONS[tone];
-      $('hero-icon').dataset.tone = tone;
+    $('banner').className = `banner banner-${tone}`;
+    if ($('banner-icon').dataset.tone !== tone) {
+      $('banner-icon').innerHTML = ICONS[tone];
+      $('banner-icon').dataset.tone = tone;
     }
     const checked = $('checked');
     const late = $('late');
     if (!status) {
-      setText($('hero-title'), 'Status is unavailable right now');
-      setText(checked, 'The status data could not be loaded. Please try again in a few minutes.');
+      setText($('banner-title'), 'Status is unavailable right now');
+      setText(checked, 'Please try again in a few minutes.');
       late.hidden = true;
       return;
     }
-    setText($('hero-title'), kind ? OVERALL[kind].title : 'Status unknown');
+    setText($('banner-title'), kind ? OVERALL[kind].title : 'Status unknown');
     const at = new Date(status.checkedAt);
     if (Number.isNaN(at.getTime())) {
       setText(checked, '');
@@ -397,13 +501,17 @@
     const time = el('time', null, fmtTime.format(at));
     time.dateTime = at.toISOString();
     time.title = fmtWhen.format(at);
-    checked.replaceChildren(document.createTextNode('Last checked at '), time, document.createTextNode(` · ${ago(age)}`));
+    checked.replaceChildren(document.createTextNode('Updated '), time, document.createTextNode(` · ${ago(age)}`));
     late.hidden = age <= LATE_MS;
     setText(late, 'Checks are running late. This is the most recent result.');
   }
 
   function renderServices(status, history) {
     const list = $('services');
+    const focusedId = document.activeElement && document.activeElement.closest
+      ? (document.activeElement.closest('.svc') || {}).dataset?.id
+      : undefined;
+    hideTooltip();
     list.replaceChildren();
     if (!status || !Array.isArray(status.components)) {
       list.append(el('li', 'empty', 'Service status could not be loaded.'));
@@ -411,30 +519,64 @@
     }
     const keys = dayKeys();
     const byComponent = (history && history.components) || {};
+
     for (const component of status.components) {
       const days = byComponent[component.id] || {};
       let up = 0;
       let total = 0;
+      let daysWithDowntime = 0;
       for (const key of keys) {
         const day = days[key];
-        if (day && day.total) { up += day.up; total += day.total; }
+        if (day && day.total) {
+          up += day.up;
+          total += day.total;
+          if (day.up < day.total) daysWithDowntime += 1;
+        }
       }
       const uptime = percent(up, total);
 
       const item = el('li', 'svc');
-      const name = el('div');
-      name.append(el('div', 'svc-name', component.name));
-      if (HOSTS[component.id]) name.append(el('div', 'svc-host', HOSTS[component.id]));
+      item.dataset.id = component.id;
 
-      const uptimeEl = el('div', 'svc-uptime', uptime || '—');
-      uptimeEl.append(el('small', null, uptime ? ' uptime' : ' no data yet'));
-
+      const head = el('div', 'svc-head');
+      const name = el('span', 'svc-name', component.name);
+      if (HOSTS[component.id]) name.append(el('span', 'svc-host', HOSTS[component.id]));
       const stateKey = STATE_LABEL[component.status] ? component.status : 'unknown';
       const state = el('span', `state state-${stateKey}`);
       state.append(el('span', 'dot'), document.createTextNode(STATE_LABEL[stateKey] || 'Unknown'));
+      head.append(name, state);
 
-      item.append(name, uptimeEl, state);
+      const bar = el('div', 'bar');
+      bar.tabIndex = 0;
+      bar.setAttribute('role', 'img');
+      const summary = uptime ? `${uptime} uptime over the last 90 days` : 'No uptime data yet';
+      const downtime = daysWithDowntime
+        ? `, downtime on ${daysWithDowntime} ${daysWithDowntime === 1 ? 'day' : 'days'}`
+        : '';
+      bar.setAttribute('aria-label', `${component.name}: ${summary}${downtime}. Use the arrow keys to read each day.`);
+      bar.uptimeDays = days;
+      for (const key of keys) {
+        const block = el('span', `day day-${dayKind(days[key])}`);
+        block.dataset.day = key;
+        bar.append(block);
+      }
+      bindBar(bar);
+
+      const legend = el('div', 'legend');
+      legend.setAttribute('aria-hidden', 'true');
+      const from = el('span');
+      from.append(el('span', 'span-90', '90 days ago'), el('span', 'span-30', '30 days ago'));
+      const middle = el('span', 'uptime', uptime ? `${uptime} uptime` : 'No data yet');
+      if (uptime) middle.append(el('span', 'narrow', ' (90 days)'));
+      legend.append(from, middle, el('span', 'today', 'Today'));
+
+      item.append(head, bar, legend);
       list.append(item);
+    }
+
+    if (focusedId) {
+      const again = list.querySelector(`.svc[data-id="${CSS.escape(focusedId)}"] .bar`);
+      if (again) again.focus();
     }
   }
 
@@ -464,7 +606,7 @@
     if (incident.components.length) {
       titles.append(el('p', 'affects', `Affects ${incident.components.map((id) => names[id] || id).join(', ')}`));
     }
-    head.append(titles, el('span', incident.status === 'resolved' ? 'pill pill-resolved' : 'pill', INCIDENT_LABEL[incident.status]));
+    head.append(titles, el('span', incident.status === 'resolved' ? 'tag tag-resolved' : 'tag', INCIDENT_LABEL[incident.status]));
     card.append(head);
     if (incident.updates.length) {
       const updates = el('ol', 'updates');
@@ -523,7 +665,7 @@
     ]);
     const statusValue = status.status === 'fulfilled' ? status.value : lastStatus;
     lastStatus = statusValue;
-    renderHero(statusValue);
+    renderBanner(statusValue);
     const snapshot = JSON.stringify([
       statusValue,
       history.status === 'fulfilled' ? history.value : null,
