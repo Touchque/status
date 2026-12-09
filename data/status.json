@@ -1,51 +1,51 @@
 {
-  "checkedAt": "2026-12-08T14:57:40.377Z",
-  "overall": "operational",
+  "checkedAt": "2026-12-09T01:11:48.854Z",
+  "overall": "down",
   "components": [
     {
       "id": "api",
       "name": "API",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 728,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": null,
+      "responseTimeMs": 29,
+      "attempts": 2,
+      "error": "Connection failed (ECONNRESET)"
     },
     {
       "id": "sign-in",
       "name": "Sign-in",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 366,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 525,
+      "responseTimeMs": 45,
+      "attempts": 2,
+      "error": "HTTP 525"
     },
     {
       "id": "dashboard",
       "name": "Dashboard",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 660,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 525,
+      "responseTimeMs": 84,
+      "attempts": 2,
+      "error": "HTTP 525"
     },
     {
       "id": "website",
       "name": "Website",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 468,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 525,
+      "responseTimeMs": 32,
+      "attempts": 2,
+      "error": "HTTP 525"
     },
     {
       "id": "support",
       "name": "Help center & support",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 483,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 525,
+      "responseTimeMs": 46,
+      "attempts": 2,
+      "error": "HTTP 525"
     }
   ]
 }
