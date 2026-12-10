@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      alarm_test:
+        description: Fail this run on purpose, to see that GitHub's failure mail reaches you
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -13,20 +18,25 @@ permissions:
   id-token: write
   actions: write
 
-concurrency:
-  group: status
-  cancel-in-progress: false
-
 jobs:
   check-and-publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Only the checks take turns. The wait for the next check is in queue-next, outside this group,
+    # so a scheduled run no longer queues behind that wait, where the next dispatched run used to
+    # cancel it.
+    concurrency:
+      group: status
+      cancel-in-progress: false
+    outputs:
+      started: ${{ steps.start.outputs.started }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
     steps:
       - name: Note the start time
-        run: echo "RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+        id: start
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
         with:
@@ -39,6 +49,8 @@ jobs:
       # Probe and commit on top of the newest main. If main moved meanwhile (a page edit or an
       # incident update), start again from it instead of rebasing data files onto each other.
       - name: Probe components and commit data
+        env:
+          ALARM_TEST: ${{ inputs.alarm_test }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,7 +58,7 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             node scripts/check.mjs
-            git add data/status.json data/history.json
+            git add data/status.json data/history.json data/alarm.json data/incident-drafts.json
             if git diff --cached --quiet; then
               echo "No data changes"
               exit 0
@@ -91,22 +103,60 @@ jobs:
         if: ${{ !cancelled() }}
         run: node scripts/check.mjs --validate-incidents
 
-      # GitHub runs */5 schedules late or not at all, so the checks also keep themselves going:
-      # a dispatched run queues the next one five minutes after it started, and any other run
-      # starts that chain again when no dispatched run is waiting or running.
+      # Two failed checks of an address in a row, a certificate under 14 days or the domain under
+      # 30 days fail the run here, after the page is published; GitHub then mails the person who
+      # started the run (scripts/alarm.mjs says who that is). The summary shows the incident draft.
+      - name: Alarm
+        if: ${{ !cancelled() }}
+        run: node scripts/check.mjs --alarm
+
+  # GitHub runs */5 schedules late or not at all, so the checks also keep themselves going: a
+  # dispatched run queues the next one five minutes after it started, and any other run starts
+  # that chain again when no dispatched run is waiting or running.
+  queue-next:
+    needs: check-and-publish
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
       - name: Queue the next check
-        if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DISPATCH_TOKEN: ${{ secrets.STATUS_DISPATCH_TOKEN }}
           EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
+          STARTED: ${{ needs.check-and-publish.outputs.started }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            wait=$(( 300 - ($(date +%s) - RUN_STARTED) ))
+            wait=$(( 300 - ($(date +%s) - ${STARTED:-$(date +%s)}) ))
             if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           fi
-          # One chain only: skip when another dispatched check is already waiting or running.
-          others=$(gh run list --workflow status.yml --event workflow_dispatch --limit 10 \
-            --json databaseId,status --jq "[.[] | select(.status != \"completed\" and .databaseId != $RUN_ID)] | length")
+          # One chain only: skip when another dispatched check is waiting or running. One that has
+          # not finished within 15 minutes is stuck (GitHub sometimes never starts a queued run):
+          # it is cancelled and no longer holds the chain up.
+          runs=$(gh run list --workflow status.yml --event workflow_dispatch --limit 20 \
+            --json databaseId,status,createdAt \
+            --jq ".[] | select(.status != \"completed\" and .databaseId != $RUN_ID) | \"\(.databaseId) \(now - (.createdAt | fromdateiso8601) | floor)\"")
+          others=0
+          while read -r id age; do
+            [ -n "$id" ] || continue
+            if [ "$age" -gt 900 ]; then
+              if gh run cancel "$id" >/dev/null; then echo "Cancelled check $id, stuck for ${age}s"
+              else echo "::warning::Could not cancel check $id, stuck for ${age}s"; fi
+            else
+              others=$((others + 1))
+            fi
+          done <<< "$runs"
           if [ "$others" != 0 ]; then echo "A dispatched check is already queued"; exit 0; fi
+          # Started with STATUS_DISPATCH_TOKEN (a token of the person who should get the alarm
+          # mails), the next run is that person's, and so is its failure mail. Started with the
+          # GITHUB_TOKEN it is the bot's, and its failures mail nobody.
+          if [ -n "$DISPATCH_TOKEN" ]; then
+            if GH_TOKEN="$DISPATCH_TOKEN" gh workflow run status.yml --ref main; then exit 0; fi
+            echo "::error::STATUS_DISPATCH_TOKEN could not start the next check (expired, or no Actions write); started it with the GITHUB_TOKEN, whose failures mail nobody"
+            gh workflow run status.yml --ref main
+            exit 1
+          fi
+          echo "No STATUS_DISPATCH_TOKEN secret: the next check is the bot's, and its failures mail nobody"
           gh workflow run status.yml --ref main
