@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T17:22:34.998Z",
+  "updatedAt": "2026-12-12T17:26:47.425Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,37 +37,37 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-12T17:22:34.998Z"
+      "checkedAt": "2026-12-12T17:26:47.425Z"
     }
   },
   "domains": {
@@ -80,9 +80,9 @@
     "lastFailedRunAt": null
   },
   "run": {
-    "id": "49003331818",
-    "event": "workflow_dispatch",
-    "at": "2026-12-12T17:22:34.998Z",
+    "id": "49003774973",
+    "event": "schedule",
+    "at": "2026-12-12T17:26:47.425Z",
     "fail": false,
     "reasons": []
   }
