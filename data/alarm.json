@@ -1,1 +1,89 @@
-{}
+{
+  "updatedAt": "2026-12-12T15:12:38.036Z",
+  "components": {
+    "api": {
+      "failStreak": 0,
+      "downSince": null,
+      "lastError": null
+    },
+    "sign-in": {
+      "failStreak": 0,
+      "downSince": null,
+      "lastError": null
+    },
+    "dashboard": {
+      "failStreak": 0,
+      "downSince": null,
+      "lastError": null
+    },
+    "website": {
+      "failStreak": 0,
+      "downSince": null,
+      "lastError": null
+    },
+    "support": {
+      "failStreak": 0,
+      "downSince": null,
+      "lastError": null
+    }
+  },
+  "alarm": {
+    "active": false,
+    "since": null,
+    "components": [],
+    "lastFailedRunAt": null
+  },
+  "tls": {
+    "api.touchque.com": {
+      "validTo": "2027-02-14T14:49:17.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "sso.touchque.com": {
+      "validTo": "2027-03-02T22:22:46.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "dashboard.touchque.com": {
+      "validTo": "2027-03-02T22:22:46.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "touchque.com": {
+      "validTo": "2027-03-02T22:22:46.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "support.touchque.com": {
+      "validTo": "2027-03-02T22:22:46.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "mail.touchque.com": {
+      "validTo": "2027-01-05T21:13:01.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    },
+    "status.touchque.com": {
+      "validTo": "2027-03-04T18:14:48.000Z",
+      "invalid": null,
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    }
+  },
+  "domains": {
+    "touchque.com": {
+      "expires": "2027-10-11T14:00:40.000Z",
+      "checkedAt": "2026-12-12T15:12:38.036Z"
+    }
+  },
+  "expiry": {
+    "lastFailedRunAt": null
+  },
+  "run": {
+    "id": "48989976420",
+    "event": "push",
+    "at": "2026-12-12T15:12:38.036Z",
+    "fail": false,
+    "reasons": []
+  }
+}
