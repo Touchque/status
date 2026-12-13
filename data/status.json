@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T09:19:32.374Z",
+  "checkedAt": "2026-12-13T09:24:45.230Z",
   "overall": "down",
   "components": [
     {
@@ -16,7 +16,7 @@
       "name": "Sign-in",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 43,
+      "responseTimeMs": 39,
       "attempts": 2,
       "error": "HTTP 525"
     },
@@ -25,7 +25,7 @@
       "name": "Dashboard",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 44,
+      "responseTimeMs": 38,
       "attempts": 2,
       "error": "HTTP 525"
     },
@@ -34,7 +34,7 @@
       "name": "Website",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 43,
+      "responseTimeMs": 39,
       "attempts": 2,
       "error": "HTTP 525"
     },
