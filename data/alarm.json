@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-13T20:30:19.079Z",
+  "updatedAt": "2026-12-13T20:35:28.339Z",
   "components": {
     "api": {
-      "failStreak": 264,
+      "failStreak": 265,
       "downSince": "2026-12-12T21:36:05.711Z",
       "lastError": "Connection failed (ECONNRESET)"
     },
     "sign-in": {
-      "failStreak": 264,
+      "failStreak": 265,
       "downSince": "2026-12-12T21:36:05.711Z",
       "lastError": "HTTP 525"
     },
     "dashboard": {
-      "failStreak": 264,
+      "failStreak": 265,
       "downSince": "2026-12-12T21:36:05.711Z",
       "lastError": "HTTP 525"
     },
     "website": {
-      "failStreak": 264,
+      "failStreak": 265,
       "downSince": "2026-12-12T21:36:05.711Z",
       "lastError": "HTTP 525"
     },
     "support": {
-      "failStreak": 264,
+      "failStreak": 265,
       "downSince": "2026-12-12T21:36:05.711Z",
       "lastError": "HTTP 525"
     }
@@ -42,36 +42,36 @@
   "tls": {
     "api.touchque.com": {
       "unreachable": "ECONNRESET",
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "mail.touchque.com": {
       "unreachable": "No TLS session within 10 s",
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-13T20:30:19.079Z"
+      "checkedAt": "2026-12-13T20:35:28.339Z"
     }
   },
   "domains": {
@@ -84,16 +84,16 @@
     "lastFailedRunAt": null
   },
   "run": {
-    "id": "49159967507",
+    "id": "49160542760",
     "event": "workflow_dispatch",
-    "at": "2026-12-13T20:30:19.079Z",
-    "fail": true,
+    "at": "2026-12-13T20:35:28.339Z",
+    "fail": false,
     "reasons": [
-      "API is down: 264 checks in a row since 2026-12-12T21:36:05.711Z (Connection failed (ECONNRESET))",
-      "Sign-in is down: 264 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
-      "Dashboard is down: 264 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
-      "Website is down: 264 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
-      "Help center & support is down: 264 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)"
+      "API is down: 265 checks in a row since 2026-12-12T21:36:05.711Z (Connection failed (ECONNRESET))",
+      "Sign-in is down: 265 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
+      "Dashboard is down: 265 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
+      "Website is down: 265 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)",
+      "Help center & support is down: 265 checks in a row since 2026-12-12T21:36:05.711Z (HTTP 525)"
     ]
   }
 }
