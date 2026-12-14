@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T15:25:23.327Z",
+  "checkedAt": "2026-12-14T15:30:37.440Z",
   "overall": "down",
   "components": [
     {
@@ -7,7 +7,7 @@
       "name": "API",
       "status": "down",
       "httpStatus": null,
-      "responseTimeMs": 36,
+      "responseTimeMs": 66,
       "attempts": 2,
       "error": "Connection failed (ECONNRESET)"
     },
@@ -25,7 +25,7 @@
       "name": "Dashboard",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 47,
+      "responseTimeMs": 85,
       "attempts": 2,
       "error": "HTTP 525"
     },
@@ -34,7 +34,7 @@
       "name": "Website",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 56,
+      "responseTimeMs": 83,
       "attempts": 2,
       "error": "HTTP 525"
     },
@@ -43,7 +43,7 @@
       "name": "Help center & support",
       "status": "down",
       "httpStatus": 525,
-      "responseTimeMs": 81,
+      "responseTimeMs": 85,
       "attempts": 2,
       "error": "HTTP 525"
     }
