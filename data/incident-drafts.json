@@ -1,10 +1,10 @@
 [
   {
     "openedAt": "2026-12-12T21:41:17.443Z",
-    "recoveredAt": null,
+    "recoveredAt": "2026-12-15T07:14:40.634Z",
     "incident": {
       "title": "Several Touchque services are unavailable",
-      "status": "investigating",
+      "status": "resolved",
       "components": [
         "api",
         "sign-in",
@@ -17,6 +17,11 @@
           "time": "2026-12-12T21:41:17.443Z",
           "status": "investigating",
           "text": "API, Sign-in, Dashboard, Website and Help center & support are not responding. We are looking into it."
+        },
+        {
+          "time": "2026-12-15T07:14:40.634Z",
+          "status": "resolved",
+          "text": "API, Sign-in, Dashboard, Website and Help center & support are responding again."
         }
       ]
     }
