@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-15T17:11:03.768Z",
-  "overall": "operational",
+  "checkedAt": "2026-12-15T17:16:14.536Z",
+  "overall": "degraded",
   "components": [
     {
       "id": "api",
       "name": "API",
       "status": "operational",
       "httpStatus": 200,
-      "responseTimeMs": 678,
+      "responseTimeMs": 827,
       "attempts": 1,
       "error": null
     },
     {
       "id": "sign-in",
       "name": "Sign-in",
-      "status": "operational",
+      "status": "degraded",
       "httpStatus": 200,
-      "responseTimeMs": 665,
+      "responseTimeMs": 3087,
       "attempts": 1,
       "error": null
     },
@@ -25,7 +25,7 @@
       "name": "Dashboard",
       "status": "operational",
       "httpStatus": 200,
-      "responseTimeMs": 355,
+      "responseTimeMs": 866,
       "attempts": 1,
       "error": null
     },
@@ -34,7 +34,7 @@
       "name": "Website",
       "status": "operational",
       "httpStatus": 200,
-      "responseTimeMs": 357,
+      "responseTimeMs": 544,
       "attempts": 1,
       "error": null
     },
@@ -43,7 +43,7 @@
       "name": "Help center & support",
       "status": "operational",
       "httpStatus": 200,
-      "responseTimeMs": 372,
+      "responseTimeMs": 919,
       "attempts": 1,
       "error": null
     }
