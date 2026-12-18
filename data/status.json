@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T19:07:22.506Z",
+  "checkedAt": "2026-12-18T19:12:37.413Z",
   "overall": "down",
   "components": [
     {
@@ -7,7 +7,7 @@
       "name": "API",
       "status": "down",
       "httpStatus": null,
-      "responseTimeMs": 613,
+      "responseTimeMs": 363,
       "attempts": 2,
       "error": "Connection failed (ECONNRESET)"
     },
@@ -16,7 +16,7 @@
       "name": "Sign-in",
       "status": "down",
       "httpStatus": 503,
-      "responseTimeMs": 181,
+      "responseTimeMs": 146,
       "attempts": 2,
       "error": "HTTP 503"
     },
@@ -25,7 +25,7 @@
       "name": "Dashboard",
       "status": "down",
       "httpStatus": 503,
-      "responseTimeMs": 178,
+      "responseTimeMs": 136,
       "attempts": 2,
       "error": "HTTP 503"
     },
@@ -34,7 +34,7 @@
       "name": "Website",
       "status": "down",
       "httpStatus": 503,
-      "responseTimeMs": 173,
+      "responseTimeMs": 191,
       "attempts": 2,
       "error": "HTTP 503"
     },
@@ -43,7 +43,7 @@
       "name": "Help center & support",
       "status": "down",
       "httpStatus": 503,
-      "responseTimeMs": 195,
+      "responseTimeMs": 154,
       "attempts": 2,
       "error": "HTTP 503"
     }
