@@ -1,51 +1,51 @@
 {
-  "checkedAt": "2026-12-18T00:14:29.686Z",
-  "overall": "operational",
+  "checkedAt": "2026-12-18T00:19:36.139Z",
+  "overall": "down",
   "components": [
     {
       "id": "api",
       "name": "API",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 696,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": null,
+      "responseTimeMs": 416,
+      "attempts": 2,
+      "error": "Connection failed (ECONNRESET)"
     },
     {
       "id": "sign-in",
       "name": "Sign-in",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 331,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 503,
+      "responseTimeMs": 218,
+      "attempts": 2,
+      "error": "HTTP 503"
     },
     {
       "id": "dashboard",
       "name": "Dashboard",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 455,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 503,
+      "responseTimeMs": 111,
+      "attempts": 2,
+      "error": "HTTP 503"
     },
     {
       "id": "website",
       "name": "Website",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 339,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 503,
+      "responseTimeMs": 110,
+      "attempts": 2,
+      "error": "HTTP 503"
     },
     {
       "id": "support",
       "name": "Help center & support",
-      "status": "operational",
-      "httpStatus": 200,
-      "responseTimeMs": 317,
-      "attempts": 1,
-      "error": null
+      "status": "down",
+      "httpStatus": 503,
+      "responseTimeMs": 132,
+      "attempts": 2,
+      "error": "HTTP 503"
     }
   ]
 }
