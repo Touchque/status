@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T21:08:58.829Z",
+  "updatedAt": "2026-12-24T21:14:11.596Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,37 +37,37 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-24T21:08:58.829Z"
+      "checkedAt": "2026-12-24T21:14:11.596Z"
     }
   },
   "domains": {
@@ -80,12 +80,12 @@
     "lastFailedRunAt": "2026-12-24T20:44:38.672Z"
   },
   "run": {
-    "id": "51667341585",
+    "id": "51668090882",
     "event": "workflow_dispatch",
-    "at": "2026-12-24T21:08:58.829Z",
+    "at": "2026-12-24T21:14:11.596Z",
     "fail": false,
     "reasons": [
-      "mail.touchque.com: the certificate expires in 12 days (2027-01-05T21:13:01.000Z)"
+      "mail.touchque.com: the certificate expires in 11 days (2027-01-05T21:13:01.000Z)"
     ]
   }
 }
