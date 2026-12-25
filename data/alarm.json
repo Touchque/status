@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:50:55.953Z",
+  "updatedAt": "2026-12-25T00:51:24.743Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,37 +37,37 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-25T00:50:55.953Z"
+      "checkedAt": "2026-12-25T00:51:24.743Z"
     }
   },
   "domains": {
@@ -77,13 +77,13 @@
     }
   },
   "expiry": {
-    "lastFailedRunAt": "2026-12-24T20:44:38.672Z"
+    "lastFailedRunAt": "2026-12-25T00:51:24.743Z"
   },
   "run": {
-    "id": "51696995022",
-    "event": "workflow_dispatch",
-    "at": "2026-12-25T00:50:55.953Z",
-    "fail": false,
+    "id": "51697037992",
+    "event": "schedule",
+    "at": "2026-12-25T00:51:24.743Z",
+    "fail": true,
     "reasons": [
       "mail.touchque.com: the certificate expires in 11 days (2027-01-05T21:13:01.000Z)"
     ]
