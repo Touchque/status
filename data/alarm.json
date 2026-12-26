@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:44:57.682Z",
+  "updatedAt": "2026-12-26T10:50:09.963Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,37 +37,37 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T10:44:57.682Z"
+      "checkedAt": "2026-12-26T10:50:09.963Z"
     }
   },
   "domains": {
@@ -80,9 +80,9 @@
     "lastFailedRunAt": "2026-12-26T05:08:07.445Z"
   },
   "run": {
-    "id": "51936443888",
+    "id": "51937023168",
     "event": "workflow_dispatch",
-    "at": "2026-12-26T10:44:57.682Z",
+    "at": "2026-12-26T10:50:09.963Z",
     "fail": false,
     "reasons": [
       "mail.touchque.com: the certificate expires in 10 days (2027-01-05T21:13:01.000Z)"
