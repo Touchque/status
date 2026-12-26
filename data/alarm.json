@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:42:11.142Z",
+  "updatedAt": "2026-12-26T16:47:27.683Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,52 +37,52 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-26T16:42:11.142Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     }
   },
   "domains": {
     "touchque.com": {
       "expires": "2027-10-11T14:00:40.000Z",
-      "checkedAt": "2026-12-25T16:43:55.141Z"
+      "checkedAt": "2026-12-26T16:47:27.683Z"
     }
   },
   "expiry": {
     "lastFailedRunAt": "2026-12-26T11:37:54.951Z"
   },
   "run": {
-    "id": "51977029077",
+    "id": "51977659577",
     "event": "workflow_dispatch",
-    "at": "2026-12-26T16:42:11.142Z",
+    "at": "2026-12-26T16:47:27.683Z",
     "fail": false,
     "reasons": [
       "mail.touchque.com: the certificate expires in 10 days (2027-01-05T21:13:01.000Z)"
