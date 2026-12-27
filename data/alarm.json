@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:09:04.974Z",
+  "updatedAt": "2026-12-27T21:14:18.835Z",
   "components": {
     "api": {
       "failStreak": 0,
@@ -37,37 +37,37 @@
     "api.touchque.com": {
       "validTo": "2027-02-14T14:49:17.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "sso.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "dashboard.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "support.touchque.com": {
       "validTo": "2027-03-02T22:22:46.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "mail.touchque.com": {
       "validTo": "2027-01-05T21:13:01.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     },
     "status.touchque.com": {
       "validTo": "2027-03-04T18:14:48.000Z",
       "invalid": null,
-      "checkedAt": "2026-12-27T21:09:04.974Z"
+      "checkedAt": "2026-12-27T21:14:18.835Z"
     }
   },
   "domains": {
@@ -80,12 +80,12 @@
     "lastFailedRunAt": "2026-12-27T17:51:36.570Z"
   },
   "run": {
-    "id": "52171806404",
+    "id": "52172441561",
     "event": "workflow_dispatch",
-    "at": "2026-12-27T21:09:04.974Z",
+    "at": "2026-12-27T21:14:18.835Z",
     "fail": false,
     "reasons": [
-      "mail.touchque.com: the certificate expires in 9 days (2027-01-05T21:13:01.000Z)"
+      "mail.touchque.com: the certificate expires in 8 days (2027-01-05T21:13:01.000Z)"
     ]
   }
 }
